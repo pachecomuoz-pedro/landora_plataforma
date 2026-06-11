@@ -1,0 +1,772 @@
+/* ---------- Google Fonts import ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+/* ---------- CSS Custom Properties ---------- */
+:root {
+    --color-cream: #F4F5E8;
+    --color-dark-green: #1A4A3A;
+    --color-mid-green: #2D6B52;
+    --color-amber: #F5A623;
+    --color-text: #1A1A1A;
+    --color-muted: #4A5568;
+    --color-border: rgba(26, 74, 58, 0.12);
+
+    --font-serif: 'Fraunces', Georgia, serif;
+    --font-sans: 'DM Sans', 'Helvetica Neue', sans-serif;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-full: 999px;
+
+    --shadow-card: 0 4px 6px rgba(26, 74, 58, 0.07), 0 2px 4px rgba(26, 74, 58, 0.05);
+    --shadow-lift: 0 12px 28px rgba(26, 74, 58, 0.13);
+    --shadow-float: 0 20px 48px rgba(26, 74, 58, 0.18);
+
+    --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- Base Reset ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--color-cream);
+    font-family: var(--font-sans);
+    color: var(--color-text);
+}
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+.landora-hero {
+    background-color: var(--color-cream);
+    padding: 80px 48px 100px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 64px;
+    min-height: calc(100vh - 68px);
+}
+
+.landora-hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: rgba(26, 74, 58, 0.08);
+    border: 1px solid rgba(26, 74, 58, 0.15);
+    border-radius: var(--radius-full);
+    padding: 5px 14px;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-dark-green);
+    margin-bottom: 28px;
+}
+
+.landora-hero__badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-amber);
+}
+
+.landora-hero__title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    color: var(--color-dark-green);
+    margin: 0 0 24px;
+}
+
+.landora-hero__title em {
+    font-style: italic;
+    color: var(--color-dark-green);
+}
+
+.landora-hero__subtitle {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-muted);
+    max-width: 400px;
+    margin: 0 0 40px;
+}
+
+.landora-hero__ctas {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* ============================================================
+   EVAL CARD (Hero right side)
+   ============================================================ */
+.landora-eval-card {
+    background-color: var(--color-dark-green);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    box-shadow: var(--shadow-float);
+    position: relative;
+}
+
+.landora-eval-card__label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(250, 250, 240, 0.6);
+    margin-bottom: 20px;
+}
+
+.landora-eval-card__label-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-amber);
+}
+
+.landora-eval-card__title {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #FAFAF0;
+    margin: 0 0 24px;
+    letter-spacing: -0.02em;
+}
+
+/* Dropzone */
+.landora-dropzone {
+    border: 2px dashed rgba(250, 250, 240, 0.25);
+    border-radius: var(--radius-md);
+    padding: 36px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color var(--transition), background-color var(--transition);
+    margin-bottom: 20px;
+}
+
+.landora-dropzone:hover {
+    border-color: rgba(250, 250, 240, 0.5);
+    background-color: rgba(250, 250, 240, 0.04);
+}
+
+.landora-dropzone__icon {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 12px;
+    background-color: rgba(250, 250, 240, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FAFAF0;
+}
+
+.landora-dropzone__main {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #FAFAF0;
+    margin-bottom: 4px;
+}
+
+.landora-dropzone__sub {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    color: rgba(250, 250, 240, 0.5);
+}
+
+/* Eval fields row */
+.landora-eval-card__fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.landora-eval-card__field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.landora-eval-card__field label {
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(250, 250, 240, 0.5);
+}
+
+.landora-eval-card__field input {
+    background-color: rgba(250, 250, 240, 0.06);
+    border: 1px solid rgba(250, 250, 240, 0.15);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-family: var(--font-sans);
+    font-size: 0.87rem;
+    color: #FAFAF0;
+    outline: none;
+    transition: border-color var(--transition);
+}
+
+.landora-eval-card__field input::placeholder {
+    color: rgba(250, 250, 240, 0.35);
+}
+
+.landora-eval-card__field input:focus {
+    border-color: rgba(245, 166, 35, 0.6);
+}
+
+/* CTA button inside card */
+.landora-eval-card__cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    background-color: var(--color-amber);
+    color: #1A1A1A;
+    border: none;
+    border-radius: var(--radius-full);
+    padding: 15px 28px;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.landora-eval-card__cta:hover {
+    background-color: #D4891A;
+    box-shadow: 0 8px 24px rgba(245, 166, 35, 0.4);
+    transform: translateY(-1px);
+}
+
+/* ============================================================
+   HOW IT WORKS SECTION
+   ============================================================ */
+.landora-how {
+    background-color: #FFFFFF;
+    padding: 100px 48px;
+}
+
+.landora-how__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.landora-how__header {
+    text-align: center;
+    margin-bottom: 72px;
+}
+
+.landora-how__title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 600;
+    color: var(--color-text);
+    margin: 0 0 12px;
+    letter-spacing: -0.02em;
+}
+
+.landora-how__subtitle {
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: var(--color-muted);
+}
+
+.landora-how__steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+}
+
+.landora-step {
+    position: relative;
+}
+
+.landora-step__number {
+    font-family: var(--font-serif);
+    font-size: 4rem;
+    font-weight: 700;
+    color: rgba(26, 74, 58, 0.07);
+    line-height: 1;
+    margin-bottom: 16px;
+    letter-spacing: -0.03em;
+}
+
+.landora-step__title {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0 0 10px;
+}
+
+.landora-step__desc {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: var(--color-muted);
+}
+
+/* connector line between steps */
+.landora-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 28px;
+    right: -20px;
+    width: 1px;
+    height: 40%;
+    background: linear-gradient(to bottom, var(--color-border), transparent);
+}
+
+/* ============================================================
+   SOLUTIONS SECTION (Dark)
+   ============================================================ */
+.landora-solutions {
+    background-color: var(--color-dark-green);
+    padding: 100px 48px;
+}
+
+.landora-solutions__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.landora-solutions__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 64px;
+    flex-wrap: wrap;
+}
+
+.landora-solutions__title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700;
+    color: #FAFAF0;
+    margin: 0 0 12px;
+    max-width: 520px;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+
+.landora-solutions__desc {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: rgba(250, 250, 240, 0.65);
+    max-width: 380px;
+}
+
+.landora-solutions__cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* Audience card */
+.landora-audience-card {
+    background-color: rgba(250, 250, 240, 0.06);
+    border: 1px solid rgba(250, 250, 240, 0.1);
+    border-radius: var(--radius-lg);
+    padding: 36px 32px;
+    transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.landora-audience-card:hover {
+    background-color: rgba(250, 250, 240, 0.1);
+    border-color: rgba(250, 250, 240, 0.2);
+    transform: translateY(-3px);
+}
+
+.landora-audience-card__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    background-color: rgba(250, 250, 240, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    color: #FAFAF0;
+}
+
+.landora-audience-card__title {
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #FAFAF0;
+    margin: 0 0 12px;
+}
+
+.landora-audience-card__desc {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: rgba(250, 250, 240, 0.6);
+    margin: 0 0 28px;
+}
+
+.landora-audience-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-amber);
+    text-decoration: none;
+    transition: gap var(--transition);
+}
+
+.landora-audience-card__link:hover {
+    gap: 10px;
+}
+
+/* ── NEWS ─────────────────────────────────────────── */
+.landora-news {
+    background: #FAFAF0;
+    padding: 96px 24px;
+}
+
+.landora-news__inner {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.landora-news__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 48px;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.landora-news__eyebrow {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--color-dark-green);
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+.landora-news__title {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    color: #1a2e1a;
+    margin: 0;
+}
+
+.landora-news__all {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-dark-green);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: gap 0.2s;
+}
+
+.landora-news__all:hover {
+    gap: 10px;
+}
+
+.landora-news__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+/* Card */
+.landora-news-card {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #e0e8e0;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.landora-news-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+.landora-news-card__cover {
+    padding: 28px 28px 24px;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.landora-news-card__tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 12px;
+}
+
+.landora-news-card__cover-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.landora-news-card__body {
+    padding: 20px 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.landora-news-card__desc {
+    font-size: 0.875rem;
+    color: #4a5a4a;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.landora-news-card__meta {
+    display: flex;
+    gap: 6px;
+    font-size: 11px;
+    color: #9aaa9a;
+    font-family: sans-serif;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.landora-footer {
+    background-color: var(--color-cream);
+    border-top: 1px solid var(--color-border);
+    padding: 56px 48px 36px;
+}
+
+.landora-footer__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.landora-footer__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--color-dark-green);
+    margin-bottom: 16px;
+    text-decoration: none;
+}
+
+.landora-footer__tagline {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    margin-bottom: 32px;
+}
+
+.landora-footer__tagline em {
+    font-style: italic;
+    color: var(--color-dark-green);
+    font-family: var(--font-serif);
+}
+
+.landora-footer__links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--color-border);
+    padding-top: 28px;
+}
+
+.landora-footer__link {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+.landora-footer__link:hover {
+    color: var(--color-dark-green);
+}
+
+.landora-footer__copy {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    color: rgba(74, 85, 104, 0.55);
+    margin-top: 20px;
+}
+
+/* ============================================================
+   UTILITY / ANIMATIONS
+   ============================================================ */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-up {
+    animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-delay-1 {
+    animation-delay: 0.1s;
+}
+
+.animate-delay-2 {
+    animation-delay: 0.2s;
+}
+
+.animate-delay-3 {
+    animation-delay: 0.3s;
+}
+
+.animate-delay-4 {
+    animation-delay: 0.4s;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 960px) {
+    .landora-hero {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        padding: 60px 24px 80px;
+        min-height: auto;
+    }
+
+    .landora-how__steps {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+    }
+
+    .landora-solutions__cards {
+        grid-template-columns: 1fr;
+    }
+
+    .landora-solutions__header {
+        flex-direction: column;
+    }
+
+    .landora-navbar__inner {
+        padding: 0 24px;
+    }
+
+    .landora-how,
+    .landora-solutions {
+        padding: 72px 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .landora-how__steps {
+        grid-template-columns: 1fr;
+    }
+
+    .landora-hero__ctas {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .landora-eval-card__fields {
+        grid-template-columns: 1fr;
+    }
+
+    .landora-navbar__links {
+        display: none;
+    }
+
+    .landora-footer {
+        padding: 40px 24px 28px;
+    }
+
+    .landora-footer__links {
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+}
+
+@keyframes landora-spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+.drop-help-link {
+    display: block;
+    margin-top: -16px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--amber);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px;
+    transition: opacity 0.2s;
+    color: #d68b4a;
+}
+
+.drop-help-link:hover {
+    opacity: 0.8;
+}
+
+.drop-help-link em {
+    font-style: italic;
+    text-decoration: underline;
+}

@@ -1,0 +1,368 @@
+.landora-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--color-cream);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.landora-navbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 68px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.landora-navbar__logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: var(--color-dark-green);
+    letter-spacing: -0.02em;
+}
+
+.landora-navbar__logo-icon {
+    width: 36px;
+    height: 36px;
+    background-color: var(--color-dark-green);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.landora-navbar__links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.landora-navbar__link {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--color-text);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+.landora-navbar__link:hover {
+    color: var(--color-dark-green);
+}
+
+/* Hamburger button */
+.landora-navbar__hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: var(--radius-sm);
+    transition: background-color var(--transition);
+}
+
+.landora-navbar__hamburger:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.landora-navbar__hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background-color: var(--color-dark-green);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    transform-origin: center;
+}
+
+/* Animación X al abrir */
+.landora-navbar__hamburger.is-open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+.landora-navbar__hamburger.is-open span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+.landora-navbar__hamburger.is-open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile drawer */
+.landora-navbar__drawer {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background-color: var(--color-cream);
+    border-bottom: 1px solid var(--color-border);
+    padding: 16px 24px 24px;
+    transform: translateY(-10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+    z-index: 99;
+}
+
+.landora-navbar__drawer.is-open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: all;
+}
+
+.landora-navbar__drawer-links {
+    list-style: none;
+    margin: 0 0 20px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.landora-navbar__drawer-links li {
+    border-bottom: 1px solid var(--color-border);
+}
+
+.landora-navbar__drawer-links .landora-navbar__link {
+    display: block;
+    padding: 14px 4px;
+    font-size: 0.9rem;
+}
+
+.landora-navbar__drawer-cta {
+    margin-top: 4px;
+}
+
+/* Overlay */
+.landora-navbar__overlay {
+    position: fixed;
+    inset: 0;
+    top: 68px;
+    background-color: rgba(0, 0, 0, 0.3);
+    z-index: 98;
+}
+
+/* Responsive breakpoints */
+@media (max-width: 768px) {
+    .landora-navbar__inner {
+        padding: 0 20px;
+    }
+
+    .landora-navbar__links,
+    .landora-navbar__cta {
+        display: none;
+    }
+
+    .landora-navbar__hamburger {
+        display: flex;
+    }
+
+    .landora-navbar__drawer {
+        display: block;
+    }
+}
+
+/* ── STATE SELECTOR ──────────────────────────────── */
+.landora-navbar__state {
+    margin-left: 4px;
+}
+
+.landora-state-selector {
+    position: relative;
+}
+
+.landora-state-selector__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px 6px 14px;
+    background: var(--color-cream, #FAF7EC);
+    border: 1px solid rgba(27, 67, 50, 0.15);
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-dark-green, #1B4332);
+    transition: all 0.2s;
+}
+
+.landora-state-selector__trigger:hover {
+    background: #fff;
+    border-color: var(--color-dark-green, #1B4332);
+}
+
+.landora-state-selector__pin {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-amber, #D4A853);
+    flex-shrink: 0;
+}
+
+.landora-state-selector__chev {
+    width: 11px;
+    height: 11px;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+}
+
+.landora-state-selector.is-open .landora-state-selector__chev {
+    transform: rotate(180deg);
+}
+
+.landora-state-selector__dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 280px;
+    background: var(--color-cream, #FAFAF0);
+    border: 1px solid rgba(27, 67, 50, 0.12);
+    border-radius: 18px;
+    padding: 10px;
+    box-shadow: 0 12px 32px rgba(22, 53, 40, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: all 0.2s;
+    z-index: 200;
+}
+
+.landora-state-selector.is-open .landora-state-selector__dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.landora-state-selector__head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px 12px;
+    font-family: 'DM Sans', monospace;
+    font-size: 13px;
+    color: #8a8a84;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(27, 67, 50, 0.06);
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.landora-state-selector__option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.landora-state-selector__option:hover:not(.is-disabled) {
+    background: rgba(27, 67, 50, 0.06);
+}
+
+.landora-state-selector__option.is-active {
+    background: rgba(27, 67, 50, 0.08);
+}
+
+.landora-state-selector__option.is-disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.landora-state-selector__flag {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--color-dark-green, #1B4332);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-amber, #D4A853);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 16px;
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+.landora-state-selector__flag.is-muted {
+    background: rgba(27, 67, 50, 0.1);
+    color: var(--color-dark-green, #1B4332);
+}
+
+.landora-state-selector__info {
+    flex: 1;
+    min-width: 0;
+}
+
+.landora-state-selector__name {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    color: #1a1a17;
+    line-height: 1.2;
+    margin-bottom: 2px;
+}
+
+.landora-state-selector__option.is-active .landora-state-selector__name {
+    font-style: italic;
+    color: var(--color-dark-green, #1B4332);
+}
+
+.landora-state-selector__meta {
+    font-size: 9px;
+    color: #8a8a82;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.landora-state-selector__tag {
+    font-size: 9px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    white-space: nowrap;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.landora-state-selector__tag.is-active {
+    background: var(--color-amber, #D4A853);
+    color: var(--color-dark-green, #1B4332);
+}
+
+.landora-state-selector__tag.is-soon {
+    background: rgba(27, 67, 50, 0.06);
+    color: #8a8a82;
+    border: 1px solid rgba(27, 67, 50, 0.12);
+}
+
+/* Mobile: ocultar state selector del header en móvil
+   (ya aparece en el drawer) */
+@media (max-width: 768px) {
+    .landora-navbar__state {
+        display: none;
+    }
+}

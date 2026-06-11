@@ -1,0 +1,409 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+/* ---------- Tokens ---------- */
+:root {
+    --lf-cream: #F4F5E8;
+    --lf-dark-green: #1A4A3A;
+    --lf-mid-green: #2D6B52;
+    --lf-amber: #F5A623;
+    --lf-white: #FAFAF0;
+    --lf-muted: rgba(250, 250, 240, 0.55);
+    --lf-border: rgba(250, 250, 240, 0.1);
+    --lf-serif: 'Fraunces', Georgia, serif;
+    --lf-sans: 'DM Sans', 'Helvetica Neue', sans-serif;
+    --lf-radius: 12px;
+    --lf-transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================================
+   ROOT
+   ============================================================ */
+.lf-footer {
+    background-color: var(--lf-dark-green);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative background pattern */
+.lf-footer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 15% 80%, rgba(45, 107, 82, 0.35) 0%, transparent 50%),
+        radial-gradient(circle at 85% 20%, rgba(245, 166, 35, 0.08) 0%, transparent 45%);
+    pointer-events: none;
+}
+
+/* Subtle grid texture */
+.lf-footer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(250, 250, 240, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(250, 250, 240, 0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+}
+
+.lf-footer__inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px;
+}
+
+/* ============================================================
+   TOP BAND — tagline full-width
+   ============================================================ */
+.lf-footer__top {
+    padding: 72px 0 56px;
+    border-bottom: 1px solid var(--lf-border);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: flex-end;
+    gap: 40px;
+}
+
+.lf-footer__tagline-block {}
+
+.lf-footer__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--lf-sans);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--lf-amber);
+    margin-bottom: 20px;
+}
+
+.lf-footer__eyebrow-line {
+    width: 28px;
+    height: 1px;
+    background-color: var(--lf-amber);
+}
+
+.lf-footer__tagline {
+    font-family: var(--lf-serif);
+    font-size: clamp(1.6rem, 3vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--lf-white);
+    margin: 0;
+    max-width: 540px;
+}
+
+.lf-footer__tagline em {
+    font-style: italic;
+    color: var(--lf-amber);
+}
+
+/* Newsletter / CTA on right */
+.lf-footer__cta-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    min-width: 260px;
+}
+
+.lf-footer__cta-label {
+    font-family: var(--lf-sans);
+    font-size: 0.78rem;
+    color: var(--lf-muted);
+    text-align: right;
+}
+
+.lf-footer__cta-row {
+    display: flex;
+    gap: 0;
+    border-radius: 50px;
+    overflow: hidden;
+    border: 1px solid rgba(250, 250, 240, 0.15);
+}
+
+.lf-footer__cta-input {
+    background: rgba(250, 250, 240, 0.07);
+    border: none;
+    outline: none;
+    padding: 11px 18px;
+    font-family: var(--lf-sans);
+    font-size: 0.85rem;
+    color: var(--lf-white);
+    width: 190px;
+}
+
+.lf-footer__cta-input::placeholder {
+    color: rgba(250, 250, 240, 0.35);
+}
+
+.lf-footer__cta-btn {
+    background-color: var(--lf-amber);
+    border: none;
+    padding: 11px 20px;
+    font-family: var(--lf-sans);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #1A1A1A;
+    cursor: pointer;
+    transition: background-color var(--lf-transition);
+    white-space: nowrap;
+}
+
+.lf-footer__cta-btn:hover {
+    background-color: #D4891A;
+}
+
+/* ============================================================
+   MIDDLE BAND — logo + nav columns
+   ============================================================ */
+.lf-footer__mid {
+    padding: 56px 0 48px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 48px;
+    border-bottom: 1px solid var(--lf-border);
+}
+
+/* Brand column */
+.lf-footer__brand {}
+
+.lf-footer__logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-family: var(--lf-serif);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--lf-white);
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+}
+
+/* The logo image slot — user drops their image here */
+.lf-footer__logo-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    object-fit: contain;
+    display: block;
+    /* Fallback placeholder style if no image provided */
+    background-color: rgba(250, 250, 240, 0.08);
+}
+
+.lf-footer__brand-desc {
+    font-family: var(--lf-sans);
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: var(--lf-muted);
+    margin: 0 0 28px;
+    max-width: 240px;
+}
+
+/* Social icons */
+.lf-footer__socials {
+    display: flex;
+    gap: 10px;
+}
+
+.lf-footer__social-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: rgba(250, 250, 240, 0.07);
+    border: 1px solid rgba(250, 250, 240, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--lf-muted);
+    cursor: pointer;
+    transition: background-color var(--lf-transition), color var(--lf-transition), border-color var(--lf-transition);
+    text-decoration: none;
+}
+
+.lf-footer__social-btn:hover {
+    background-color: rgba(245, 166, 35, 0.15);
+    border-color: rgba(245, 166, 35, 0.4);
+    color: var(--lf-amber);
+}
+
+/* Nav columns */
+.lf-footer__col {}
+
+.lf-footer__col-title {
+    font-family: var(--lf-sans);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--lf-amber);
+    margin: 0 0 20px;
+}
+
+.lf-footer__col-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.lf-footer__col-link {
+    font-family: var(--lf-sans);
+    font-size: 0.875rem;
+    color: rgba(250, 250, 240, 0.65);
+    text-decoration: none;
+    transition: color var(--lf-transition), padding-left var(--lf-transition);
+    display: inline-block;
+}
+
+.lf-footer__col-link:hover {
+    color: var(--lf-white);
+    padding-left: 4px;
+}
+
+/* Status badge */
+.lf-footer__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: rgba(45, 107, 82, 0.25);
+    border: 1px solid rgba(45, 107, 82, 0.4);
+    border-radius: 50px;
+    padding: 4px 10px;
+    font-family: var(--lf-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #6FCF97;
+    margin-top: 4px;
+}
+
+.lf-footer__status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #6FCF97;
+    box-shadow: 0 0 6px #6FCF97;
+    animation: lf-pulse 2s ease-in-out infinite;
+}
+
+@keyframes lf-pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+/* ============================================================
+   BOTTOM BAND — legal
+   ============================================================ */
+.lf-footer__bottom {
+    padding: 24px 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.lf-footer__copy {
+    font-family: var(--lf-sans);
+    font-size: 0.75rem;
+    color: rgba(250, 250, 240, 0.35);
+}
+
+.lf-footer__legal-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.lf-footer__legal-link {
+    font-family: var(--lf-sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: rgba(250, 250, 240, 0.35);
+    text-decoration: none;
+    transition: color var(--lf-transition);
+}
+
+.lf-footer__legal-link:hover {
+    color: rgba(250, 250, 240, 0.7);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px) {
+    .lf-footer__mid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+
+    .lf-footer__brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .lf-footer__inner {
+        padding: 0 24px;
+    }
+
+    .lf-footer__top {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 52px 0 40px;
+    }
+
+    .lf-footer__cta-block {
+        align-items: flex-start;
+    }
+
+    .lf-footer__cta-label {
+        text-align: left;
+    }
+}
+
+@media (max-width: 540px) {
+    .lf-footer__mid {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+    }
+
+    .lf-footer__brand {
+        grid-column: 1 / -1;
+    }
+
+    .lf-footer__bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .lf-footer__cta-row {
+        width: 100%;
+    }
+
+    .lf-footer__cta-input {
+        width: 100%;
+        flex: 1;
+    }
+}

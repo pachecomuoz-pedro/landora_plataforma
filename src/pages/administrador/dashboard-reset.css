@@ -1,0 +1,17 @@
+/* ── Admin / Dashboard layout reset ──────────────────────────────────────
+   The global #root styles (text-align: center, flex-direction: column,
+   border-inline) break MUI's Drawer + main layout.
+   Adding .page-dashboard to the root wrapper neutralizes them.
+──────────────────────────────────────────────────────────────────────── */
+#root:has(.page-dashboard) {
+  text-align: left;
+  flex-direction: row;
+  border-inline: none;
+}
+
+.page-dashboard {
+  display: flex;
+  flex: 1;
+  min-height: 100svh;
+  text-align: left;
+}
